@@ -24,7 +24,7 @@ interface LogEntry {
 const app = express();
 const port = 3000;
 
-// Middleware to log requests
+
 app.use((req, res, next) => {
   const start = Date.now();
   const requestLog: RequestLog = {
@@ -35,14 +35,12 @@ app.use((req, res, next) => {
     queryParams: req.query as Record<string, string>,
   };
 
-  // Capture body if present
   let body: any = undefined;
   if (req.body) {
     body = req.body;
   }
   requestLog.body = body;
 
-  // Log response when finished
   res.on('finish', () => {
     const duration = `${Date.now() - start}ms`;
     const responseLog: ResponseLog = {
@@ -62,7 +60,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// Proxy to the backend
+
 app.use('/api', createProxyMiddleware({
   target: 'http://localhost:3001', // Assuming backend runs on 3001
   changeOrigin: true,
